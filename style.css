@@ -30,6 +30,21 @@ body {
   height: 100%;
 }
 
+/* Custom arrow cursor on devices with a mouse */
+@media (hover: hover) and (pointer: fine) {
+  html,
+  html * {
+    cursor: url("./cursor.svg") 5 4, auto !important;
+  }
+
+  /* Keep the text cursor for typing */
+  input,
+  textarea,
+  [contenteditable="true"] {
+    cursor: text !important;
+  }
+}
+
 html {
   scroll-behavior: auto;
   font-size: clamp(14px, 1.2vw, 18px);
@@ -884,6 +899,42 @@ main {
   display: none;
 }
 
+.preview_actions .project_details_link {
+  margin-left: auto;
+}
+
+.preview_actions .project_details_link {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 18px;
+
+  background: linear-gradient(180deg, #555 0%, #292929 45%, #171717 100%);
+  color: #fff;
+  border: 1px solid #242424;
+  border-radius: 999px;
+
+  font-weight: 600;
+  text-decoration: none;
+
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.65),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.14),
+    0 7px 14px rgba(0, 0, 0, 0.12);
+}
+
+.preview_actions .project_details_link::after {
+  --shine-color: rgba(255, 255, 255, 0.75);
+}
+
+.preview_actions .project_details_link:hover,
+.preview_actions .project_details_link:focus-visible {
+  background: linear-gradient(180deg, #555 0%, #292929 45%, #171717 100%);
+  color: #fff;
+  border-color: #242424;
+}
+
 /* Moving border highlight */
 @property --button-shine-angle {
   syntax: "<angle>";
@@ -931,7 +982,10 @@ main {
   --shine-color: rgba(255, 255, 255, 0.75);
 }
 
-:is(.preview_toggle, .preview_link, .btn_contact, .download-btn):is(:hover, :focus-visible)::after {
+:is(.preview_toggle, .preview_link, .btn_contact, .download-btn):is(
+    :hover,
+    :focus-visible
+  )::after {
   --button-shine-angle: -125deg;
 }
 
@@ -1016,5 +1070,664 @@ main {
   .btn_contact,
   .navbar .download-btn {
     transition: none;
+  }
+}
+
+/* WFX PROJECT PAGE — isolated from the rest of the portfolio. */
+html.wfx-document {
+  font-size: 16px;
+  height: auto;
+}
+body.wfx-case-study {
+  height: auto;
+}
+@font-face {
+  font-family: WfxSwitzer;
+  src: url("fonts/Switzer-Regular.ttf");
+}
+
+@font-face {
+  font-family: WfxSwitzer;
+  src: url("fonts/Switzer-Semibold.ttf");
+  font-weight: 600;
+}
+
+.wfx-case-study * {
+  box-sizing: border-box;
+}
+
+html.wfx-document {
+  scroll-behavior: smooth;
+  scroll-padding-top: 40px;
+}
+
+body.wfx-case-study {
+  margin: 0;
+  background: #fff;
+  color: #242424;
+  font:
+    16px/1.75 WfxSwitzer,
+    Arial,
+    sans-serif;
+}
+
+.wfx-case-study a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.wfx-case-study img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.wfx-case-study a:focus-visible {
+  outline: 2px solid #567c35;
+  outline-offset: 6px;
+}
+
+.wfx-case-study .skip {
+  position: fixed;
+  top: -80px;
+  left: 20px;
+  z-index: 4;
+  background: #222;
+  color: white;
+  padding: 10px;
+}
+
+.wfx-case-study .skip:focus {
+  top: 10px;
+}
+
+.wfx-case-study .contents {
+  position: fixed;
+  left: 32px;
+  top: 68px;
+  width: 165px;
+}
+
+.wfx-case-study .home {
+  font-size: 14px;
+}
+
+.wfx-case-study .contents > p {
+  font-size: 11px;
+  color: #888;
+  letter-spacing: 1.5px;
+  margin: 48px 0 14px;
+}
+
+.wfx-case-study .contents nav {
+  display: grid;
+  gap: 6px;
+}
+
+.wfx-case-study .contents nav a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  color: #818181;
+  padding: 4px 0;
+}
+
+.wfx-case-study .contents nav a[aria-current] {
+  color: #222;
+}
+
+.wfx-case-study .contents nav span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #7cbd35;
+  opacity: 0;
+}
+
+.wfx-case-study .contents nav a[aria-current] span {
+  opacity: 1;
+}
+
+.wfx-case-study main {
+  max-width: 950px;
+  margin: 0 auto;
+  padding: 66px 50px 30px;
+}
+
+.wfx-case-study header,
+.wfx-case-study .contents a {
+  scroll-margin-top: 35px;
+}
+
+.wfx-case-study .back {
+  display: inline-block;
+  font-size: 14px;
+  color: #707070;
+  margin-bottom: 65px;
+}
+
+.wfx-case-study .eyebrow {
+  font-size: 11px;
+  letter-spacing: 1.9px;
+  color: #808080;
+  margin: 0 0 20px;
+}
+
+.wfx-case-study h1 {
+  font-size: clamp(40px, 4.4vw, 62px);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -2.5px;
+  margin: 0 0 25px;
+}
+
+.wfx-case-study h2 {
+  font-size: 36px;
+  line-height: 1.2;
+  letter-spacing: -1.1px;
+  font-weight: 400;
+  margin: 0 0 25px;
+}
+
+.wfx-case-study h3 {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 20px 0 12px;
+}
+
+.wfx-case-study p {
+  color: #737373;
+  margin: 0 0 20px;
+}
+
+.wfx-case-study .lead {
+  font-size: 19px;
+  max-width: 680px;
+  line-height: 1.65;
+}
+
+.wfx-case-study .facts {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1.2fr;
+  gap: 20px;
+  border-top: 1px solid #e8e8e8;
+  padding: 24px 0;
+  margin: 30px 0 5px;
+}
+
+.wfx-case-study .facts dt {
+  font-size: 13px;
+  color: #333;
+}
+
+.wfx-case-study .facts dd {
+  font-size: 14px;
+  color: #888;
+  margin: 6px 0 0;
+}
+
+.wfx-case-study .button {
+  display: inline-block;
+  border: 1px solid #dedede;
+  border-radius: 999px;
+  background: linear-gradient(#fff, #fafafa);
+  padding: 10px 19px;
+  font-size: 14px;
+  line-height: 1.5;
+  box-shadow:
+    inset 0 1px 1px #fff,
+    0 6px 13px #0000000c;
+  transition: box-shadow 0.2s;
+}
+
+.wfx-case-study .button.primary {
+  background: linear-gradient(#393939, #191919);
+  color: #fff;
+  border-color: #222;
+  box-shadow:
+    inset 0 0 0 1px #ffffff66,
+    0 6px 13px #00000017;
+}
+
+.wfx-case-study .button:hover {
+  box-shadow:
+    inset 0 0 0 1px #ffffff66,
+    0 8px 16px #00000020;
+}
+
+.wfx-case-study figure {
+  margin: 0;
+}
+
+.wfx-case-study figcaption,
+.wfx-case-study .caption {
+  font-size: 12px;
+  color: #8b8b8b;
+  line-height: 1.6;
+}
+
+.wfx-case-study figcaption {
+  margin-top: 16px;
+}
+
+.wfx-case-study .cover,
+.wfx-case-study .dashboard {
+  padding: 24px;
+  background: #f3f3f3;
+  border-radius: 15px;
+  margin-top: 45px;
+}
+
+.wfx-case-study .cover img,
+.wfx-case-study .dashboard img {
+  border-radius: 6px;
+}
+
+.wfx-case-study .cover {
+  margin-bottom: 20px;
+}
+
+.wfx-case-study section {
+  padding-top: 54px;
+  margin-top: 62px;
+  border-top: 1px solid #ececec;
+  scroll-margin-top: 25px;
+}
+
+.wfx-case-study section > p {
+  max-width: 695px;
+}
+
+.wfx-case-study .note {
+  border-left: 2px solid #d8d8d8;
+  padding: 3px 0 3px 23px;
+  margin-top: 32px;
+}
+
+.wfx-case-study .note strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.wfx-case-study .note p {
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 8px 0 0;
+}
+
+.wfx-case-study .two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 34px;
+  margin: 27px 0;
+}
+
+.wfx-case-study .two p {
+  font-size: 15px;
+}
+
+.wfx-case-study .question {
+  font-size: 40px;
+  line-height: 1.3;
+  max-width: 700px;
+}
+
+.wfx-case-study .comparison {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-top: 35px;
+}
+
+.wfx-case-study .comparison figure {
+  background: #f3f3f3;
+  border-radius: 12px;
+  padding: 15px;
+}
+
+.wfx-case-study .comparison figcaption {
+  margin: 0 0 15px;
+}
+
+.wfx-case-study .comparison img {
+  border-radius: 4px;
+}
+
+.wfx-case-study .caption {
+  margin-top: 16px;
+}
+
+.wfx-case-study .sample {
+  display: inline-block;
+  border: 1px solid #ccc;
+  padding: 9px 18px;
+  border-radius: 7px;
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.wfx-case-study .sample.dark {
+  background: #222;
+  color: white;
+  border-color: #222;
+}
+
+.wfx-case-study .structure {
+  background: #f6f6f6;
+  border: 1px solid #e7e7e7;
+  border-radius: 12px;
+  max-width: 380px;
+  padding: 30px;
+  display: grid;
+  gap: 10px;
+  margin: 30px 0 0;
+}
+
+.wfx-case-study .structure span {
+  font-size: 13px;
+  color: #888;
+}
+
+.wfx-case-study .structure strong {
+  font-size: 22px;
+  font-weight: 400;
+}
+
+.wfx-case-study .structure p {
+  margin: 0;
+  font-size: 15px;
+}
+
+.wfx-case-study .tasks {
+  padding: 0;
+  list-style: none;
+  margin: 28px 0 40px;
+}
+
+.wfx-case-study .tasks li {
+  padding: 20px 0;
+  border-bottom: 1px solid #eaeaea;
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 25px;
+}
+
+.wfx-case-study .tasks strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.wfx-case-study .tasks span {
+  font-size: 15px;
+  color: #737373;
+}
+
+.wfx-case-study footer {
+  margin-top: 100px;
+  padding: 45px 0 0;
+  border-top: 1px solid #e8e8e8;
+}
+
+.wfx-case-study footer h2 {
+  font-size: 28px;
+}
+
+.wfx-case-study .footer-links {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.wfx-case-study footer p {
+  font-size: 12px;
+  margin-top: 60px;
+}
+
+@media (min-width: 1200px) {
+  .wfx-case-study main {
+    margin-left: max(220px, calc((100vw - 850px) / 2));
+    max-width: 950px;
+    margin-right: 25px;
+  }
+}
+
+@media (max-width: 1199px) {
+  .wfx-case-study .contents {
+    display: none;
+  }
+}
+
+@media (max-width: 650px) {
+  .wfx-case-study main {
+    padding: 30px 22px;
+  }
+
+  .wfx-case-study .back {
+    margin-bottom: 45px;
+  }
+
+  .wfx-case-study h1 {
+    font-size: 39px;
+    letter-spacing: -1.5px;
+  }
+
+  .wfx-case-study h2 {
+    font-size: 30px;
+  }
+
+  .wfx-case-study .question {
+    font-size: 32px;
+  }
+
+  .wfx-case-study .lead {
+    font-size: 17px;
+  }
+
+  .wfx-case-study .facts {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+
+  .wfx-case-study .facts dd {
+    margin-top: 2px;
+  }
+
+  .wfx-case-study .cover,
+  .wfx-case-study .dashboard {
+    padding: 14px;
+    margin-top: 30px;
+  }
+
+  .wfx-case-study .two,
+  .wfx-case-study .comparison {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .wfx-case-study section {
+    margin-top: 44px;
+    padding-top: 36px;
+  }
+
+  .wfx-case-study .tasks li {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .wfx-case-study footer {
+    margin-top: 65px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.wfx-document {
+    scroll-behavior: auto;
+  }
+
+  .wfx-case-study .button {
+    transition: none;
+  }
+}
+
+.wfx-case-study main {
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 48px 32px 40px;
+}
+
+.wfx-case-study .back {
+  margin-bottom: 35px;
+}
+
+.wfx-case-study h1 {
+  font-size: 40px;
+  line-height: 1.2;
+  letter-spacing: -1.3px;
+  margin-bottom: 14px;
+}
+
+.wfx-case-study .lead {
+  font-size: 16px;
+  line-height: 1.65;
+  max-width: 790px;
+}
+
+.wfx-case-study .facts {
+  grid-template-columns: 1.15fr 1.1fr 1fr 1.35fr;
+  border: 0;
+  padding: 0;
+  margin: 30px 0 24px;
+  gap: 22px;
+}
+
+.wfx-case-study .facts dt {
+  font-size: 14px;
+}
+
+.wfx-case-study .facts dd {
+  font-size: 14px;
+}
+
+.wfx-case-study section {
+  border: 0;
+  padding-top: 0;
+  margin-top: 56px;
+}
+
+.wfx-case-study h2,
+.wfx-case-study .question {
+  font-size: 23px;
+  line-height: 1.4;
+  letter-spacing: -0.45px;
+  margin-bottom: 14px;
+}
+
+.wfx-case-study section > p {
+  max-width: 100%;
+  line-height: 1.65;
+}
+
+.wfx-case-study .cover {
+  margin: 35px 0 0;
+  padding: 35px;
+  background: #f6f6f6;
+  border-radius: 12px;
+}
+
+.wfx-case-study .note {
+  margin-top: 24px;
+}
+
+.wfx-case-study .two {
+  margin-top: 20px;
+}
+
+.wfx-case-study footer {
+  margin-top: 65px;
+}
+
+.wfx-case-study footer h2 {
+  font-size: 23px;
+}
+
+
+/* Image enlargement — WFX project page only */
+.wfx-case-study #wfx-lightbox {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 60px 20px 20px;
+  border: 0;
+  background: transparent;
+  box-sizing: border-box;
+}
+
+.wfx-case-study #wfx-lightbox[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wfx-case-study #wfx-lightbox::backdrop {
+  background: rgba(0, 0, 0, 0.88);
+}
+
+.wfx-case-study #wfx-lightbox img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.wfx-case-study #wfx-lightbox button {
+  position: absolute;
+  top: 12px;
+  right: 18px;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #777;
+  border-radius: 50%;
+  background: #222;
+  color: #fff;
+  font: 30px/1 sans-serif;
+}
+
+@media (max-width: 650px) {
+  .wfx-case-study main {
+    padding: 28px 22px 35px;
+  }
+
+  .wfx-case-study h1 {
+    font-size: 32px;
+  }
+
+  .wfx-case-study .facts {
+    grid-template-columns: 1fr 1fr;
+    gap: 22px 16px;
+  }
+
+  .wfx-case-study .facts dd {
+    font-size: 13px;
+  }
+
+  .wfx-case-study .cover {
+    padding: 16px;
+  }
+
+  .wfx-case-study section {
+    margin-top: 42px;
+  }
+
+  .wfx-case-study .back {
+    margin-bottom: 30px;
   }
 }

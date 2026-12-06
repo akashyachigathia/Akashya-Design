@@ -259,3 +259,68 @@ function setupProjectPreview() {
   });
 }
 setupProjectPreview();
+
+
+function initWfxLightbox() {
+  const lightbox = document.getElementById("wfx-lightbox");
+
+  // Only run on a page containing this lightbox.
+  if (!lightbox || lightbox.dataset.initialized) return;
+  lightbox.dataset.initialized = "true";
+
+  const largeImage = lightbox.querySelector("img");
+  const closeButton = lightbox.querySelector("button");
+  let previousOverflow = "";
+  let activeTrigger = null;
+
+  document
+    .querySelectorAll(".wfx-case-study main figure img")
+    .forEach((image) => {
+      let trigger = image.closest("a");
+
+      if (!trigger) {
+        trigger = document.createElement("a");
+        trigger.href = image.src;
+        image.before(trigger);
+        trigger.append(image);
+      }
+
+      trigger.removeAttribute("target");
+      trigger.setAttribute("aria-haspopup", "dialog");
+      trigger.setAttribute("aria-controls", "wfx-lightbox");
+
+      trigger.addEventListener("click", (event) => {
+        event.preventDefault();
+
+        activeTrigger = trigger;
+        largeImage.src = image.currentSrc || image.src;
+        largeImage.alt = image.alt;
+
+        previousOverflow = document.documentElement.style.overflow;
+        document.documentElement.style.overflow = "hidden";
+
+        lightbox.showModal();
+      });
+    });
+
+  closeButton.addEventListener("click", () => {
+    lightbox.close();
+  });
+
+  lightbox.addEventListener("click", (event) => {
+    if (event.target === lightbox) lightbox.close();
+  });
+
+  lightbox.addEventListener("close", () => {
+    document.documentElement.style.overflow = previousOverflow;
+    activeTrigger?.focus({ preventScroll: true });
+  });
+
+  // Esc closes a modal dialog automatically.
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initWfxLightbox);
+} else {
+  initWfxLightbox();
+}
