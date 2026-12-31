@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="en" class="wfx-document">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>WFX — Landing page redesign | Akashya Chigathia</title>
+    <meta
+      name="description"
+      content="An independent WFX landing-page redesign: the context, design decisions, before and after, and next steps by Akashya Chigathia."
+    />
+    <link rel="icon" href="images/akki_image.webp" />
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Responsive navigation additions to the existing .contents styles -->
+    <style>
+      .wfx-case-study .mobile-contents {
+        margin-bottom: 24px;
+      }
+
+      .mobile-contents summary {
+        cursor: pointer;
+        font-weight: 600;
+      }
+
+      .mobile-contents nav {
+        display: grid;
+        margin-top: 8px;
+      }
+
+      .mobile-contents nav a {
+        padding: 8px 0;
+      }
+
+      .wfx-case-study .contents nav a {
+        color: #646464;
+      }
+
+      .wfx-case-study .contents nav a:is(:hover, :focus-visible, [aria-current]) {
+        color: #222;
+      }
+
+      @media (width < 1200px) {
+        .wfx-case-study .contents {
+          display: none;
+        }
+      }
+
+      @media (min-width: 1200px) {
+        .wfx-case-study .mobile-contents,
+        .wfx-case-study #overview > .back {
+          display: none;
+        }
+
+        .wfx-case-study .contents {
+          max-height: calc(100vh - 90px);
+          overflow-y: auto;
+        }
+
+        .wfx-case-study main {
+          margin-left: max(220px, calc((100% - 920px) / 2));
+        }
+      }
+    </style>
+  </head>
+  <body class="wfx-case-study">
+    <a class="skip" href="#content">Skip to content</a>
+
+    <aside class="contents">
+      <a class="home" href="index.html#project1">← Back to portfolio</a>
+      <p>ON THIS PAGE</p>
+      <nav aria-label="Case study sections">
+        <a href="#overview">Overview<span aria-hidden="true"></span></a>
+        <a href="#background">Background<span aria-hidden="true"></span></a>
+        <a href="#role">My contribution<span aria-hidden="true"></span></a>
+        <a href="#evaluation">UX evaluation<span aria-hidden="true"></span></a>
+        <a href="#hero">Design decisions<span aria-hidden="true"></span></a>
+        <a href="#iterations">Design iterations<span aria-hidden="true"></span></a>
+        <a href="#products">Responsive preview<span aria-hidden="true"></span></a>
+        <a href="#features">Reflection<span aria-hidden="true"></span></a>
+      </nav>
+    </aside>
+
+    <main id="content">
+      <details class="mobile-contents">
+        <summary>On this page</summary>
+        <nav aria-label="Case study sections">
+          <a href="#overview">Overview</a>
+          <a href="#background">Background</a>
+          <a href="#role">My contribution</a>
+          <a href="#evaluation">UX evaluation</a>
+          <a href="#hero">Design decisions</a>
+          <a href="#iterations">Design iterations</a>
+          <a href="#products">Responsive preview</a>
+          <a href="#features">Reflection</a>
+        </nav>
+      </details>
+
+      <header id="overview">
+        <a class="back" href="index.html#project1">Back to portfolio</a>
+        <h1>
+          WFX — Redesigning how fashion businesses discover enterprise software
+        </h1>
+        <p class="lead">
+          WFX provides enterprise software for fashion brands and manufacturers,
+          covering everything from product development and sourcing to
+          manufacturing and supply chain traceability. I independently
+          redesigned and developed its homepage to explore how a more
+          product-focused experience could help visitors understand the
+          platform, identify relevant software and decide whether to request a
+          demonstration.
+        </p>
+        <dl class="facts">
+          <div>
+            <dt>My role</dt>
+            <dd>UI/UX Designer & Front-End Developer</dd>
+          </div>
+          <div>
+            <dt>Project type</dt>
+            <dd>Independent concept</dd>
+          </div>
+          <div>
+            <dt>Platform</dt>
+            <dd>Responsive website</dd>
+          </div>
+          <div>
+            <dt>Built with</dt>
+            <dd>HTML, SCSS & JavaScript</dd>
+          </div>
+        </dl>
+        <a
+          class="button primary"
+          href="https://akashyachigathia.github.io/wfx-website-redesign/"
+          target="_blank"
+          rel="noopener noreferrer"
+          >View live concept</a
+        >
+      </header>
+      <section id="background">
+        <h2>Background & Challenge</h2>
+        <strong
+          >What makes enterprise fashion software difficult to explain?
+        </strong>
+        <p>
+          WFX provides software for fashion brands, garment manufacturers and
+          textile mills. Each audience has different operational needs, from
+          developing collections and managing inventory to monitoring factory
+          production.
+        </p>
+
+        <p>
+          While reviewing the original website, I noticed that the homepage
+          introduced WFX through fashion photography and broad messaging, with
+          limited visibility of the software itself. Some products appeared
+          across multiple audience categories, and the primary call to action,
+          “Let’s Talk”, left the next step open to interpretation.
+        </p>
+
+        <p>
+          These observations led me to explore how the homepage could
+          communicate the software offering more clearly and help different
+          audiences discover relevant products.
+        </p>
+        <p>
+          The original introduction used a clothing photograph and the broad
+          message “Digitally Transform Your Fashion Business”. I explored a more
+          software-focused opening, followed by a clearer route into the
+          products.
+        </p>
+        <div class="note">
+          <strong>Independent concept</strong>
+          <p>
+            This is a portfolio redesign of the landing page, not a commissioned
+            or launched WFX redesign. The layout takes inspiration from Katana,
+            adapted around WFX content and branding.
+          </p>
+        </div>
+        <figure class="cover">
+          <a
+            href="wfx-assets/after.png"
+            target="_blank"
+            rel="noopener"
+            aria-label="Open redesigned WFX screenshot at full size"
+            ><img
+              src="wfx-assets/after.png"
+              alt="Redesigned WFX hero with a connected-platform headline and software dashboard"
+          /></a>
+          <figcaption>
+            Landing-page redesign concept. Select the image to view it at full
+            size.
+          </figcaption>
+        </figure>
+      </section>
+      <section id="role">
+        <h2>My contribution</h2>
+        <p>
+          I took the project from a review of the existing homepage through to a
+          responsive, coded redesign. My work covered how the content was
+          organised, how different products were presented and how visitors
+          could navigate towards a relevant next step. I also developed an
+          interactive design-notes experience to document the reasoning behind
+          individual design decisions
+        </p>
+
+        <p>
+          I also developed an interactive design-notes experience to document
+          the reasoning behind individual design decisions.
+        </p>
+        <div class="two">
+          <div>
+            <h3>UX & Information Architecture</h3>
+            <p>
+              Reviewed the original experience, evaluated product organisation
+              and mapped potential usability concerns.
+            </p>
+          </div>
+          <div>
+            <h3>UI Design</h3>
+            <p>
+              Developed the visual hierarchy, product cards, typography and
+              interaction states.
+            </p>
+          </div>
+
+          <div>
+            <h3>Front-End Development</h3>
+            <p>
+              Built the responsive interface using HTML, SCSS and JavaScript,
+              including interactive design annotations.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ------------------------------------------------------------------------------------------------------ -->
+
+      <section id="evaluation" class="ux-audit" aria-labelledby="audit-heading">
+        <div class="audit-intro">
+          <h2>UX Evaluation</h2>
+
+          <strong id="audit-heading">
+            What could the original homepage communicate more clearly?
+          </strong>
+
+          <p>
+            I conducted a retrospective review of the original homepage, using
+            selected usability heuristics to examine product communication,
+            visual hierarchy and navigation. I identified six areas where the
+            experience could potentially be improved.
+          </p>
+        </div>
+
+        <div class="audit-container">
+          <!-- Original website -->
+          <div class="audit-visual">
+            <div class="audit-image">
+              <img
+                id="audit-image"
+                src="wfx-assets/hero-original.png"
+                alt="Original WFX homepage hero"
+              />
+
+              <div class="audit-markers"></div>
+            </div>
+
+            <p class="audit-caption">
+              Select a numbered point to explore the evaluation.
+            </p>
+          </div>
+
+          <!-- Evaluation content -->
+          <div class="audit-content">
+            <div class="audit-counter">
+              <span id="audit-number">01 / 05</span>
+            </div>
+
+            <div class="audit-details" aria-live="polite">
+              <h3 id="audit-title"></h3>
+
+              <div class="audit-block">
+                <h4>Observation</h4>
+                <p id="audit-observation"></p>
+              </div>
+
+              <div class="audit-block">
+                <h4>Potential usability concern</h4>
+                <p id="audit-concern"></p>
+              </div>
+
+              <div class="audit-block">
+                <h4>Design response</h4>
+                <p id="audit-response"></p>
+              </div>
+
+              <div class="audit-heuristic">
+                <span>Evaluation principle</span>
+                <p id="audit-principle"></p>
+              </div>
+            </div>
+
+            <!-- Navigation -->
+            <div class="audit-navigation">
+              <button
+                id="audit-prev"
+                type="button"
+                aria-label="Previous observation"
+              >
+                &#8592;
+              </button>
+
+              <button
+                id="audit-next"
+                type="button"
+                aria-label="Next observation"
+              >
+                &#8594;
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <p class="audit-disclaimer">
+          This screenshot-based evaluation identifies potential usability
+          concerns. These observations have not yet been validated through user
+          testing.
+        </p>
+      </section>
+      <!-- -------------------------------------------------------------------------------------------------------- -->
+
+      <section id="hero">
+        <h4>Design decision 01</h4>
+        <h2>Should the homepage show fashion or software?</h2>
+        <p>
+          The original homepage used a background video to establish WFX’s
+          connection with the fashion industry. While it provided industry
+          context, it offered limited insight into how the software worked. I
+          introduced a product-led experience through an illustrative dashboard,
+          a more prominent headline and supporting copy explaining the business
+          operations WFX connects.
+        </p>
+        <div class="comparison">
+          <figure>
+            <figcaption>Before · original WFX hero</figcaption>
+            <a href="wfx-assets/before.png" target="_blank" rel="noopener"
+              ><img
+                loading="lazy"
+                src="wfx-assets/before.png"
+                alt="Original WFX hero, supplied in the project's design notes"
+            /></a>
+          </figure>
+          <figure>
+            <figcaption>After · my landing-page concept</figcaption>
+            <a href="wfx-assets/after.png" target="_blank" rel="noopener"
+              ><img
+                loading="lazy"
+                src="wfx-assets/after.png"
+                alt="Redesigned WFX hero, supplied in the project's design notes"
+            /></a>
+          </figure>
+        </div>
+        <p class="caption">
+          Images from the live concept’s before-and-after design notes. Open
+          either image for a closer look.
+        </p>
+        <figure class="dashboard">
+          <img
+            src="wfx-assets/dashboard.png"
+            loading="lazy"
+            alt="Illustrative WFX fashion manufacturing dashboard"
+          />
+          <figcaption>
+            The dashboard connects the platform message to a visual example of
+            software.
+          </figcaption>
+        </figure>
+      </section>
+      <section id="actions">
+        <h4>Design decision 02</h4>
+        <h2>What if visitors aren't ready to book a demo?</h2>
+        <p>
+          The original homepage offered a single primary action, “Let’s Talk”,
+          without specifying what visitors could expect after clicking it.
+        </p>
+
+        <p>
+          I introduced two distinct pathways to accommodate different stages of
+          the decision-making process. Visitors ready to discuss their
+          requirements can request a demonstration, while those still evaluating
+          WFX can explore its products independently.
+        </p>
+        <div class="two action-examples">
+          <div>
+            <span class="demo">Book a demo</span>
+            <p>
+              A direct route for visitors ready to discuss their business
+              requirements.
+            </p>
+          </div>
+          <div>
+            <span class="sample">Explore the platform</span>
+            <p>A way to discover relevant products before contacting sales</p>
+          </div>
+        </div>
+        <p class="caption">
+          Illustrative button labels. The live concept does not yet include a
+          working demo-booking form.
+        </p>
+      </section>
+      <section id="trust">
+        <h4>Design decision 03</h4>
+        <h2>When should visitors see who trusts WFX?</h2>
+        <p>
+          The original homepage displayed customer logos after the product
+          sections. I moved a selection of recognisable fashion brands directly
+          beneath the hero to introduce WFX’s industry presence earlier in the
+          browsing experience.
+        </p>
+        <p>
+          The intention was to establish credibility before visitors explored
+          individual software solutions.
+        </p>
+
+        <figure class="dashboard">
+          <img
+            src="wfx-assets/wfx-logo.png"
+            loading="lazy"
+            alt="Illustrative WFX fashion manufacturing dashboard"
+          />
+          <figcaption>
+            Customer logos positioned immediately after the introduction to
+            bring evidence of industry adoption closer to the first impression.
+          </figcaption>
+        </figure>
+      </section>
+
+      <section id="iterations">
+        <h4>Design iterations</h4>
+        <h2>How do you make five enterprise products distinguishable?</h2>
+        <p>
+          The original website organised products by business type, with some
+          solutions appearing across multiple categories. I introduced a unified
+          product grid with consistent headings, audience labels and
+          product-specific descriptions.
+        </p>
+        <p>
+          During an early iteration, I reused the same dashboard illustration
+          across several cards. Although this created visual consistency, it
+          provided little information about what made each product different.
+        </p>
+
+        <p>
+          I refined the cards by introducing individual illustrations that
+          represent the workflows associated with each solution, from collection
+          planning to factory inspections and supply chain traceability.
+        </p>
+
+        <div class="comparison">
+          <figure>
+            <figcaption>Before — Original product structure</figcaption>
+            <a
+              href="wfx-assets/v1_card_section.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="wfx-assets/v1_card_section.png"
+                alt="Original WFX product section grouped by brands and manufacturers, with repeated product illustrations and generic Explore links."
+                loading="lazy"
+            /></a>
+          </figure>
+          <figure>
+            <figcaption>After — Redesigned product structure</figcaption>
+            <a
+              href="wfx-assets/v2-card-section.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="wfx-assets/v2-card-section.png"
+                alt="Redesigned WFX product grid featuring five software solutions with distinct dashboard illustrations and product-specific links."
+                loading="lazy"
+            /></a>
+          </figure>
+        </div>
+      </section>
+      <section id="products">
+        <h4>Responsive design</h4>
+        <h2>How does the experience adapt to smaller screens?</h2>
+        <p>
+          Enterprise software websites often contain detailed dashboards,
+          product information and multiple navigation options. My challenge was
+          to preserve the content hierarchy across screen sizes while keeping
+          the interface readable and easy to navigate.
+        </p>
+
+        <p>
+          I developed responsive layouts using CSS Grid, Flexbox and media
+          queries, adapting the navigation, typography, product cards and calls
+          to action for smaller screens.
+        </p>
+
+        <!-- resposive button start here -->
+
+        <div class="device-preview">
+          <div class="device-controls">
+            <button
+              class="device-btn active"
+              type="button"
+              data-width="1440"
+              data-height="900"
+              aria-pressed="true"
+            >
+              Desktop
+            </button>
+
+            <button
+              class="device-btn"
+              type="button"
+              data-width="768"
+              data-height="1024"
+              aria-pressed="false"
+            >
+              Tablet
+            </button>
+
+            <button
+              class="device-btn"
+              type="button"
+              data-width="390"
+              data-height="844"
+              aria-pressed="false"
+            >
+              Mobile
+            </button>
+          </div>
+
+          <div class="device-stage">
+            <iframe
+              id="wfx-preview"
+              src="https://akashyachigathia.github.io/wfx-website-redesign/"
+              title="Interactive WFX responsive website preview"
+              loading="lazy"
+            >
+            </iframe>
+          </div>
+
+          <p class="device-caption">
+            Switch between devices to explore the responsive layout.
+          </p>
+        </div>
+
+        <!-- resposive button End here -->
+      </section>
+      <section id="features">
+        <h2>What I would refine</h2>
+        <h4>Improving accessibility</h4>
+        <p>
+          The primary button's turquoise background achieved a contrast ratio of
+          2.41:1 with white text, falling below the WCAG AA requirement of 4.5:1
+          for normal-sized text. I would introduce a darker turquoise to improve
+          readability while maintaining the brand's visual identity.
+        </p>
+
+        <h4>Simplifying product discovery</h4>
+        <p>
+          I would explore whether visitors find it easier to discover relevant
+          software through product categories or business-specific navigation.
+        </p>
+
+        <h4>Completing the demo journey</h4>
+        <p>
+          I would connect the primary call to action to a complete demo request
+          journey, including form validation, error handling and confirmation
+          states.
+        </p>
+      </section>
+      <section id="reflection">
+        <h2>What I would validate</h2>
+        <p>
+          As this was an independent redesign, I would conduct task-based
+          usability testing with fashion professionals to evaluate whether the
+          proposed changes support product understanding, discovery and
+          decision-making.
+        </p>
+        <h3>What I would validate next</h3>
+        <ul class="tasks">
+
+          <li>
+            <strong>Product understanding</strong
+            ><span
+              >Ask participants to explain what WFX offers after a five-second
+              exposure to the homepage.</span
+            >
+          </li>
+          <li>
+            <strong>Product discovery</strong
+            ><span
+              >Ask participants to find software for managing factory production
+              and monitoring garment defects.</span
+            >
+          </li>
+          <li>
+            <strong>Navigation clarity</strong
+            ><span
+              >Observe whether participants can distinguish between exploring
+              the platform and requesting a demonstration.</span
+            >
+          </li>
+
+          <li>
+            <strong>Mobile usability</strong
+            ><span
+              >Evaluate how easily participants navigate, read content and
+              explore products on smaller screens.</span
+            >
+          </li>
+        </ul>
+        <!-- <h3>What I would refine</h3>
+        <p>
+          Give each product a distinct visual, remove the repeated Traceability
+          card and review product descriptions for accuracy. Then connect the
+          demo buttons to a booking destination and check the page on real
+          mobile devices.
+        </p>
+        <a
+          class="button primary"
+          href="https://akashyachigathia.github.io/wfx-website-redesign/"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Explore the live concept</a
+        > -->
+      </section>
+      <footer>
+        <h2>Thanks for taking a look.</h2>
+        <div class="footer-links">
+          <a class="button" href="index.html#project1">Back to all projects</a
+          ><a class="button" href="mailto:akashyachigathia@gmail.com"
+            >Get in touch</a
+          >
+        </div>
+        <p>Designed &amp; built by Akashya Chigathia</p>
+      </footer>
+    </main>
+    <dialog id="wfx-lightbox" aria-label="Enlarged project image">
+      <button type="button" aria-label="Close image" autofocus>×</button>
+      <img alt="" />
+    </dialog>
+    <script src="script.js"></script>
+  </body>
+</html>
