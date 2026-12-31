@@ -324,3 +324,386 @@ if (document.readyState === "loading") {
 } else {
   initWfxLightbox();
 }
+
+
+
+
+
+
+const auditSection = document.querySelector(".ux-audit");
+
+if (auditSection) {
+
+  const auditData = [
+    {
+      id: 1,
+      title: "Understanding the product",
+
+      image: "wfx-assets/hero-original.png",
+      alt: "Original WFX homepage hero",
+
+      x: 72,
+      y: 36,
+
+      observation:
+        "The original headline communicates digital transformation without identifying specific software capabilities.",
+
+      concern:
+        "Visitors may need to explore further to understand what WFX actually offers.",
+
+      response:
+        "Introduce more specific supporting copy explaining the business processes the platform connects.",
+
+      principle:
+        "Match between the system and the real world"
+    },
+
+    {
+      id: 2,
+      title: "Making the software visible",
+
+      image: "wfx-assets/hero-original.png",
+      alt: "Original WFX homepage hero",
+
+      x: 20,
+      y: 55,
+
+      observation:
+        "The hero uses lifestyle photography without showing the software interface.",
+
+      concern:
+        "The imagery establishes industry context but provides limited information about the product experience.",
+
+      response:
+        "Introduce an illustrative software dashboard to demonstrate the nature of the platform.",
+
+      principle:
+        "Visual communication and product visibility"
+    },
+
+    {
+      id: 3,
+      title: "Clarifying the primary action",
+
+      image: "wfx-assets/hero-original.png",
+      alt: "Original WFX homepage hero",
+
+      x: 59,
+      y: 76,
+
+      observation:
+        "The hero uses Let's Talk while the navigation uses Contact Us.",
+
+      concern:
+        "Visitors may be uncertain whether the action leads to a demonstration or a general enquiry.",
+
+      response:
+        "Use a specific Book a demo action alongside a separate product exploration route.",
+
+      principle:
+        "Consistency and standards"
+    },
+
+    {
+      id: 4,
+      title: "Organising the product offering",
+
+      image: "wfx-assets/products-original.png",
+      alt: "Original WFX product categories",
+
+      x: 18,
+      y: 18,
+
+      observation:
+        "Products are organised by audience, with some offerings appearing across multiple categories.",
+
+      concern:
+        "Repeated listings may make it harder to establish the overall product range.",
+
+      response:
+        "Explore a unified product grid while retaining audience labels for context.",
+
+      principle:
+        "Aesthetic and minimalist design"
+    },
+
+    {
+      id: 5,
+      title: "Making product links descriptive",
+
+      image: "wfx-assets/products-original.png",
+      alt: "Original WFX product categories",
+
+      x: 78,
+      y: 30,
+
+      observation:
+        "Product cards repeatedly use the generic Explore label.",
+
+      concern:
+        "The destination depends on the surrounding card content when links are encountered independently.",
+
+      response:
+        "Use descriptive links such as Explore Fashion PLM and Explore Apparel ERP.",
+
+      principle:
+        "Recognition rather than recall"
+    },
+
+    {
+  id: 6,
+  title: "Distinguishing products visually",
+
+  image: "wfx-assets/products-original.png",
+  alt: "Original WFX product categories",
+
+  x: 50,
+  y: 57,
+
+  observation:
+    "WFX PLM and WFX ERP share the same product illustration despite supporting different business operations.",
+
+  concern:
+    "Repeated imagery may make it harder for visitors to distinguish products when scanning the page.",
+
+  response:
+    "Create individual dashboard illustrations that represent the specific workflows of each product.",
+
+  principle:
+    "Recognition rather than recall"
+}
+  ];
+
+  // Selecting HTML elements
+
+  const auditImage = auditSection.querySelector("#audit-image");
+  const markers = auditSection.querySelector(".audit-markers");
+  const counter = auditSection.querySelector("#audit-number");
+
+  const auditTitle = auditSection.querySelector("#audit-title");
+
+  const observation = auditSection.querySelector(
+    "#audit-observation"
+  );
+
+  const concern = auditSection.querySelector("#audit-concern");
+  const response = auditSection.querySelector("#audit-response");
+
+  const principle = auditSection.querySelector(
+    "#audit-principle"
+  );
+
+  const previousBtn = auditSection.querySelector("#audit-prev");
+  const nextBtn = auditSection.querySelector("#audit-next");
+
+  const details = auditSection.querySelector(".audit-details");
+
+  let currentIndex = 0;
+
+  // Create numbered markers
+
+  auditData.forEach((item, index) => {
+
+    const marker = document.createElement("button");
+
+    marker.type = "button";
+    marker.classList.add("audit-marker");
+
+    marker.textContent = String(item.id).padStart(2, "0");
+
+    marker.style.left = `${item.x}%`;
+    marker.style.top = `${item.y}%`;
+
+    marker.setAttribute(
+      "aria-label",
+      `Observation ${item.id}: ${item.title}`
+    );
+
+    marker.addEventListener("click", () => {
+      currentIndex = index;
+      updateAudit();
+    });
+
+    markers.appendChild(marker);
+
+  });
+
+  // Update the selected observation
+
+  function updateAudit() {
+
+    const item = auditData[currentIndex];
+
+    auditTitle.textContent = item.title;
+    observation.textContent = item.observation;
+    concern.textContent = item.concern;
+    response.textContent = item.response;
+    principle.textContent = item.principle;
+
+    counter.textContent =
+      `${String(item.id).padStart(2, "0")} / ${String(
+        auditData.length
+      ).padStart(2, "0")}`;
+
+    // Change screenshot when required
+
+    if (auditImage.getAttribute("src") !== item.image) {
+      auditImage.src = item.image;
+      auditImage.alt = item.alt;
+    }
+
+    // Show markers belonging to the current screenshot
+
+    const allMarkers = markers.querySelectorAll(".audit-marker");
+
+    allMarkers.forEach((marker, index) => {
+
+      const isSelected = index === currentIndex;
+
+      marker.style.display =
+        auditData[index].image === item.image
+          ? "grid"
+          : "none";
+
+      marker.classList.toggle("active", isSelected);
+
+      marker.setAttribute("aria-pressed", String(isSelected));
+
+    });
+
+    // Subtle content animation
+
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+
+      details.animate(
+        [
+          {
+            opacity: 0,
+            transform: "translateY(8px)"
+          },
+          {
+            opacity: 1,
+            transform: "translateY(0)"
+          }
+        ],
+        {
+          duration: 300,
+          easing: "ease-out"
+        }
+      );
+
+    }
+
+  }
+
+  // Next observation
+
+  nextBtn.addEventListener("click", () => {
+
+    currentIndex++;
+
+    if (currentIndex >= auditData.length) {
+      currentIndex = 0;
+    }
+
+    updateAudit();
+
+  });
+
+  // Previous observation
+
+  previousBtn.addEventListener("click", () => {
+
+    currentIndex--;
+
+    if (currentIndex < 0) {
+      currentIndex = auditData.length - 1;
+    }
+
+    updateAudit();
+
+  });
+
+  // Load first observation
+
+  updateAudit();
+
+}
+
+
+
+// Device Preview
+
+function Preview(){
+
+
+const devicePreview = document.querySelector(".device-preview");
+
+if (devicePreview) {
+
+  const deviceButtons =
+    devicePreview.querySelectorAll(".device-btn");
+
+  const previewFrame =
+    devicePreview.querySelector("#wfx-preview");
+
+  const previewStage =
+    devicePreview.querySelector(".device-stage");
+
+  let deviceWidth = 1440;
+  let deviceHeight = 900;
+
+  function updatePreview() {
+
+    const availableWidth = previewStage.clientWidth;
+
+    const scale = Math.min(
+      availableWidth / deviceWidth,
+      1
+    );
+
+    previewFrame.style.width = `${deviceWidth}px`;
+
+    previewFrame.style.height = `${deviceHeight}px`;
+
+    previewFrame.style.transform =
+      `translateX(-50%) scale(${scale})`;
+
+    previewStage.style.height =
+      `${deviceHeight * scale}px`;
+  }
+
+  deviceButtons.forEach((button) => {
+
+    button.addEventListener("click", () => {
+
+      deviceButtons.forEach((btn) => {
+        btn.classList.remove("active");
+        btn.setAttribute("aria-pressed", "false");
+      });
+
+      button.classList.add("active");
+      button.setAttribute("aria-pressed", "true");
+
+      deviceWidth = Number(button.dataset.width);
+
+      deviceHeight = Number(button.dataset.height);
+
+      updatePreview();
+
+    });
+
+  });
+
+  const resizeObserver = new ResizeObserver(updatePreview);
+
+  resizeObserver.observe(previewStage);
+
+  updatePreview();
+
+}
+
+}
+
+Preview();
+
