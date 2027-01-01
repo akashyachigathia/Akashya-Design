@@ -27,7 +27,25 @@
   transform: scale(1.1);
 }
 
-.photo_card:nth-child(1) .photo_caption {
+.photo_card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.photo_caption {
+  align-self: flex-end;
+  margin-right: 20px;
+  font-family: "Caveat", cursive;
+  font-size: 2rem;
+  font-weight: 400;
+  line-height: 1.2;
+  color: #505050;
+  transform: rotate(-5deg);
+  transform-origin: right center;
+}
+
+/* .photo_card:nth-child(1) .photo_caption {
   position: relative;
   left: 155px;
   margin-top: 0px;
@@ -53,15 +71,24 @@
   position: relative;
   right: 20px;
   margin-top: 6px;
+} */
+
+.photo_card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
 .photo_caption {
-  display: block;
-  font-family: "Caveat";
+  align-self: flex-end;
+  margin-right: 20px;
+  font-family: "Caveat", cursive;
   font-size: 2rem;
   color: #505050;
-  font-weight: 100;
+  font-weight: 400;
+  line-height: 1.2;
   transform: rotate(-5deg);
+  transform-origin: right center;
 }
 
 .photo_card:nth-child(2),
@@ -162,4 +189,15 @@
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
+}
+
+@media (max-width: 767px) {
+  .photo_card {
+    gap: 12px;
+  }
+
+  .photo_caption {
+    margin-right: 12px;
+    font-size: 1.75rem;
+  }
 }
